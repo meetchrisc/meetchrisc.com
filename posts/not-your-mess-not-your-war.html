@@ -139,7 +139,17 @@
   <p class="author-name">Chris Cabrera</p>
   <p>Chris retired in January 2026 after 30+ years in the concert, sports, and theater ticket business. He lives in Austin with his dog, Lola. <a href="../">More about Chris</a></p>
 </div>
-<!-- SUBSCRIBE — Substack email signup -->
+<style>
+.subscribe-form{max-width:480px;border:1px solid var(--line);background:var(--bg-soft);padding:22px}
+.subscribe-label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.subscribe-row{display:flex;gap:10px;flex-wrap:wrap}
+.subscribe-row input{flex:1 1 220px;min-height:44px;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0}
+.subscribe-row button{min-height:44px;padding:11px 24px;font-family:inherit;font-weight:500;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.subscribe-row button:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.subscribe-row button:disabled{opacity:.55;cursor:default}
+.subscribe-done{margin:14px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.8}
+</style>
+  <!-- SUBSCRIBE — Substack email signup -->
   <section id="subscribe" aria-label="Subscribe by email">
     <div class="wrap">
       <div class="section-head">
@@ -148,9 +158,34 @@
           <p>I write when I have something to say. Subscribe and new posts land in your inbox — free, no spam, unsubscribe anytime.</p>
         </div>
       </div>
-      <iframe src="https://meetchrisc.substack.com/embed" width="480" height="320" style="max-width:100%;border:1px solid #ddd8cf;background:#fff" frameborder="0" scrolling="no" title="Subscribe to MeetChrisC by email"></iframe>
+      <form class="subscribe-form" action="https://meetchrisc.substack.com/api/v1/free" method="post" target="substack-signup-frame" data-subscribe-form>
+      <label class="subscribe-label" for="subscribe-email">Email address</label>
+      <div class="subscribe-row">
+        <input id="subscribe-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </div>
+      <input type="hidden" name="first_url" value="">
+      <input type="hidden" name="first_referrer" value="">
+      <p class="subscribe-done" role="status" hidden>You're subscribed — welcome in. A welcome email from Substack is on its way, and new posts will land in your inbox.</p>
+      </form>
+      <iframe name="substack-signup-frame" title="Substack signup" style="display:none" aria-hidden="true" tabindex="-1"></iframe>
     </div>
   </section>
+<script>
+document.querySelectorAll('[data-subscribe-form]').forEach(function (f) {
+  f.addEventListener('submit', function () {
+    f.querySelector('[name="first_url"]').value = window.location.href;
+    f.querySelector('[name="first_referrer"]').value = document.referrer || '';
+    var btn = f.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Subscribing…';
+    setTimeout(function () {
+      f.querySelector('.subscribe-done').hidden = false;
+      btn.textContent = 'Subscribed';
+    }, 900);
+  });
+});
+</script>
+
 <section class="more-writing" aria-label="More writing">
   <h2>More writing</h2>
   <ul class="writing-list">
