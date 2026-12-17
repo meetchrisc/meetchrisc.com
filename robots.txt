@@ -32,5 +32,5 @@ Sitemap: https://www.meetchrisc.com/sitemap.xml
 # AI input (answering questions, retrieval, grounding) allowed.
 # ai-train is intentionally not listed here — no permission
 # is granted or denied for model training.
-search: yes
-ai-input: yes
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
