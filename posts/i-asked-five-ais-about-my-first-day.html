@@ -87,7 +87,7 @@
 <p>Gemini remembers nothing. Not a date, not a request, nothing. Its memory — long-term, short-term, all of it — is empty in my account. It declined to guess and offered to grade an old transcript if I ever hand it one.</p>
 <p>Muse is the one I work with every day, and its records start September 23, 2026. The first thing I had it do was learn who I was from my own email. It built a profile of me, I read it and said &quot;That&#x27;s pretty spot on&quot; — and then I corrected it on two things it got wrong: I don&#x27;t follow baseball, I buy the hats; and I wasn&#x27;t working in tickets anymore, I was retired from them. My words that day: &quot;I&#x27;m sure like most people I will only use 1% of what you can do.&quot;</p>
 <p>Muse graded my first day a 3. A novice accepts the summary, it said. I edited it like an editor and caught the errors — but it was one tool, one task, no structure yet.</p>
-<p>Grok hasn&#x27;t answered. Its free tier hit its limit this morning before the question could go in. When it does answer, I&#x27;ll add it here with the date it came in.</p>
+<p>Grok hasn&#x27;t answered. Its free tier hit its limit on December 18, 2026, before the question could go in. When it does answer, I&#x27;ll add it here with the date it came in.</p>
 <h2 id="my-take">My take</h2>
 <p>Here&#x27;s the part none of them could tell you, because none of them were there for all of it.</p>
 <p>The first AI I ever used was Perplexity, a couple of years ago. It was the first one I found, and I loved it — it did everything, and it was brand new and it was great. Then I learned about ChatGPT, then Claude, and Claude ended up being the main one. It gave me the best answers to the prompts I was putting in — and back then my prompts were like a 200-page novel. ChatGPT wasn&#x27;t that great.</p>
@@ -98,12 +98,59 @@
 <p>That&#x27;s the lesson if you&#x27;re just starting with this stuff: what an AI remembers about you is a setting and a design choice, not a given. Check what yours is keeping. And keep your own record, because nobody else is keeping it for you.</p>
 <h2 id="what-happens-next">What happens next</h2>
 <p>Round 2, when a question worth asking the whole team comes up. Grok&#x27;s Round 1 answer gets added here when its limit resets, with the date on it.</p>
-<p>I work with AI every day, including on this post — the answers above are quoted from the AIs named, and the rest is mine. — Chris</p>
+<p>I work with AI every day, including on this post — the answers above are quoted or summarized from the AIs named, and the rest is mine. — Chris</p>
     </div>
 <div class="author-box">
   <p class="author-name">Chris Cabrera</p>
   <p>Chris retired in January 2026 after 30+ years in the concert, sports, and theater ticket business. He lives in Austin with his dog, Lola. <a href="../about">More about Chris</a></p>
 </div>
+<style>
+.subscribe-form{max-width:480px;border:1px solid var(--line);background:var(--bg-soft);padding:22px}
+.subscribe-label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.subscribe-row{display:flex;gap:10px;flex-wrap:wrap}
+.subscribe-row input{flex:1 1 220px;min-height:44px;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0}
+.subscribe-row button{min-height:44px;padding:11px 24px;font-family:inherit;font-weight:500;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.subscribe-row button:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.subscribe-row button:disabled{opacity:.55;cursor:default}
+.subscribe-done{margin:14px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.8}
+</style>
+  <!-- SUBSCRIBE — Substack email signup -->
+  <section id="subscribe" aria-label="Subscribe by email">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>New posts, by email</h2>
+          <p>I write when I have something to say. Subscribe and new posts land in your inbox — free, no spam, unsubscribe anytime.</p>
+        </div>
+      </div>
+      <form class="subscribe-form" action="https://meetchrisc.substack.com/api/v1/free" method="post" target="substack-signup-frame" data-subscribe-form>
+      <label class="subscribe-label" for="subscribe-email">Email address</label>
+      <div class="subscribe-row">
+        <input id="subscribe-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </div>
+      <input type="hidden" name="first_url" value="">
+      <input type="hidden" name="first_referrer" value="">
+      <p class="subscribe-done" role="status" hidden>You're subscribed — welcome in. A welcome email from Substack is on its way, and new posts will land in your inbox.</p>
+      </form>
+      <iframe name="substack-signup-frame" title="Substack signup" style="display:none" aria-hidden="true" tabindex="-1"></iframe>
+    </div>
+  </section>
+<script>
+document.querySelectorAll('[data-subscribe-form]').forEach(function (f) {
+  f.addEventListener('submit', function () {
+    f.querySelector('[name="first_url"]').value = window.location.href;
+    f.querySelector('[name="first_referrer"]').value = document.referrer || '';
+    var btn = f.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Subscribing…';
+    setTimeout(function () {
+      f.querySelector('.subscribe-done').hidden = false;
+      btn.textContent = 'Subscribed';
+    }, 900);
+  });
+});
+</script>
+
 <section class="more-writing" aria-label="More writing">
   <h2>More writing</h2>
   <ul class="writing-list">
