@@ -54,9 +54,10 @@ footer{border-top:1px solid var(--stone)}
 .foot a{color:var(--ink-2)}
 
 /* Lola galleries (Dec 31, 2026) */
-.dog-gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0;align-items:start}
-.dog-gallery figure{margin:0;max-width:100%}
-@media (max-width:640px){.dog-gallery{grid-template-columns:1fr}}
+.dog-gallery{display:flex;flex-wrap:wrap;gap:18px;margin:26px 0}
+.dog-gallery figure{flex:0 0 calc(50% - 9px);margin:0;max-width:calc(50% - 9px)}
+.dog-gallery figure img{width:100%;height:auto;display:block}
+@media (max-width:640px){.dog-gallery figure{flex-basis:100%;max-width:100%}}
 </style>
 <link rel="preload" as="font" type="font/woff2" href="fonts/shippori-mincho-500-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/zen-kaku-gothic-new-400-latin.woff2" crossorigin>
 <style>
